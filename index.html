@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Trip Comparison â Sept 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* ââ HEADER ââ */
+    .site-header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2e7d91 100%);
+      color: #fff;
+      padding: 40px 32px 36px;
+    }
+    .site-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .site-header p {
+      opacity: 0.85;
+      font-size: 1rem;
+    }
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .header-meta-item {
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+    .header-meta-item strong { display: block; font-size: 1.1rem; }
+
+    /* ââ LEGEND ââ */
+    .legend {
+      background: #fff;
+      border-left: 4px solid #2e7d91;
+      margin: 24px 24px 0;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-confirmed { background: #dcfce7; color: #166534; }
+    .badge-estimate  { background: #fef9c3; color: #854d0e; }
+    .badge-verify    { background: #ffe4e6; color: #9f1239; }
+    .badge-king      { background: #ede9fe; color: #5b21b6; }
+
+    /* ââ LAYOUT ââ */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+
+    /* ââ FLIGHT SUMMARY TABLE ââ */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a3a5c;
+      margin: 32px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,0.07); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.875rem;
+    }
+    thead { background: #1a3a5c; color: #fff; }
+    thead th { padding: 12px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* ââ DESTINATION CARDS ââ */
+    .destination { margin-top: 36px; }
+    .dest-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1a3a5c;
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 12px 12px 0 0;
+    }
+    .dest-header .emoji { font-size: 1.6rem; }
+    .dest-header h2 { font-size: 1.15rem; font-weight: 700; }
+    .dest-header .sub { font-size: 0.82rem; opacity: 0.8; margin-top: 2px; }
+
+    .dest-body {
+      background: #fff;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 22px;
+    }
+
+    /* flight pill row */
+    .flight-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .flight-pill {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+    .flight-pill strong { display: block; font-size: 0.95rem; color: #0c4a6e; }
+
+    /* property cards */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .prop-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .prop-card-header {
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .prop-card-header h3 { font-size: 0.9rem; font-weight: 700; color: #1a3a5c; line-height: 1.3; }
+    .prop-card-header a {
+      font-size: 0.75rem;
+      color: #2e7d91;
+      text-decoration: none;
+    }
+    .prop-card-header a:hover { text-decoration: underline; }
+    .prop-card-body { padding: 14px 16px; font-size: 0.83rem; }
+
+    .spec-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .spec-item {
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .amenity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .amenity-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 0.73rem;
+      font-weight: 500;
+    }
+
+    .cost-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+    .cost-row:last-child { margin-bottom: 0; }
+    .cost-label { color: #64748b; }
+    .cost-value { font-weight: 700; color: #1a3a5c; }
+    .cost-total {
+      border-top: 1px solid #cbd5e1;
+      margin-top: 8px;
+      padding-top: 8px;
+      font-size: 0.88rem;
+    }
+    .cost-total .cost-label { font-weight: 600; color: #1a3a5c; }
+    .cost-total .cost-value { color: #2e7d91; font-size: 1rem; }
+
+    .verify-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #78350f;
+      margin-top: 8px;
+    }
+    .verify-box a { color: #b45309; font-weight: 600; }
+
+    /* ââ NOTES ââ */
+    .notes-section {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+      padding: 22px;
+      margin-top: 36px;
+      font-size: 0.85rem;
+    }
+    .notes-section h3 { color: #1a3a5c; margin-bottom: 12px; font-size: 1rem; }
+    .notes-section ul { padding-left: 20px; }
+    .notes-section li { margin-bottom: 6px; }
+
+    /* ââ RESPONSIVE ââ */
+    @media (max-width: 640px) {
+      .site-header h1 { font-size: 1.5rem; }
+      .dest-header h2 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââââââââ
+     HEADER
+ââââââââââââââââââââââââââââââââââââââââââââââââ -->
+<div class="site-header">
+  <h1>âï¸ Family Trip Comparison â September 2026</h1>
+  <p>Flying from Kansas City (MCI) &nbsp;Â·&nbsp; 4 nights &nbsp;Â·&nbsp; 9 adults, 8 kids</p>
+  <div class="header-meta">
+    <div class="header-meta-item"><strong>6</strong> Destinations</div>
+    <div class="header-meta-item"><strong>11</strong> Properties</div>
+    <div class="header-meta-item"><strong>9</strong> Adults (cost basis)</div>
+    <div class="header-meta-item"><strong>4 nights</strong> Sept 2026</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><span class="badge badge-confirmed">â Confirmed</span> Verified from listing/search data</div>
+    <div class="legend-item"><span class="badge badge-estimate">~ Estimate</span> Based on current pricing; verify closer to date</div>
+    <div class="legend-item"><span class="badge badge-verify">â  Open Listing</span> Site blocked â open link to verify</div>
+    <div class="legend-item"><span class="badge badge-king">ð King Bed</span> King bed confirmed or noted</div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       FLIGHT SUMMARY TABLE
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <h2 class="section-title">âï¸ Flight Summary â MCI to Each Destination</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Airport</th>
+          <th>Nonstop?</th>
+          <th>Airlines</th>
+          <th>Flight Time</th>
+          <th>Drive from Airport</th>
+          <th>Avg Round-Trip / Person</th>
+          <th>Data Quality</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Coeur d'Alene, ID</strong><br><span style="color:#64748b;font-size:0.78rem">Kellogg uses same airport</span></td>
+          <td>Spokane (GEG)</td>
+          <td>â No direct</td>
+          <td>Southwest (most flights), Delta, Alaska, United</td>
+          <td>~5â6 hrs (1â2 stops)</td>
+          <td>CDA: ~1 hr<br>Kellogg: ~1.5 hrs</td>
+          <td><strong>~$200â$250</strong><br><span style="color:#64748b;font-size:0.75rem">December is cheapest month; KAYAK RT from $133</span></td>
+          <td><span class="badge badge-estimate">~ Estimate</span></td>
+        </tr>
+        <tr>
+          <td><strong>Oregon</strong><br><span style="color:#64748b;font-size:0.78rem">Portland area</span></td>
+          <td>Portland (PDX)</td>
+          <td>â 4x/week nonstop<br><span style="color:#64748b;font-size:0.75rem">Alaska &amp; Southwest</span></td>
+          <td>Alaska, Southwest (nonstop)<br>+ others w/ stops</td>
+          <td>~4 hrs (nonstop)</td>
+          <td>~30 min â 1 hr</td>
+          <td><strong>~$200â$250</strong><br><span style="color:#64748b;font-size:0.75rem">RT from ~$207 (Southwest nonstop); avg $167â$207</span></td>
+          <td><span class="badge badge-estimate">~ Estimate</span></td>
+        </tr>
+        <tr style="background:#f0fdf4">
+          <td><strong>ð Flagstaff / Sedona, AZ</strong><br><span style="color:#166534;font-size:0.78rem">Best flight access of all options</span></td>
+          <td>Phoenix (PHX)</td>
+          <td>â 6+ nonstop/day<br><span style="color:#166534;font-size:0.75rem">Most competitive route</span></td>
+          <td>American, Southwest, Frontier</td>
+          <td>~3 hrs (nonstop)</td>
+          <td>Flagstaff: ~2 hrs<br>Sedona: ~2.5 hrs</td>
+          <td><strong>~$200â$250</strong><br><span style="color:#64748b;font-size:0.75rem">Highly competitive, avg ~$220</span></td>
+          <td><span class="badge badge-estimate">~ Estimate</span></td>
+        </tr>
+        <tr>
+          <td><strong>Black Hills, SD</strong></td>
+          <td>Rapid City (RAP)</td>
+          <td>â No direct</td>
+          <td>Delta, American, United</td>
+          <td>~3â5 hrs (1â2 stops)</td>
+          <td>~30 min â 1 hr</td>
+          <td><strong>~$280â$320</strong><br><span style="color:#64748b;font-size:0.75rem">Sept avg ~$156 one-way (cheapest month); RT from $249 (KAYAK)</span></td>
+          <td><span class="badge badge-estimate">~ Estimate</span></td>
+        </tr>
+        <tr>
+          <td><strong>Big Sky, MT</strong></td>
+          <td>Bozeman (BZN)</td>
+          <td>â No direct</td>
+          <td>Southwest (most flights), United, American, Delta</td>
+          <td>~4â5 hrs (1â2 stops)</td>
+          <td>~1 hr</td>
+          <td><strong>~$250â$300</strong><br><span style="color:#64748b;font-size:0.75rem">RT from $231 (Expedia), avg ~$270; Southwest most popular (78 weekly flights)</span></td>
+          <td><span class="badge badge-estimate">~ Estimate</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       1. COEUR D'ALENE
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="destination">
+    <div class="dest-header">
+      <span class="emoji">ð²</span>
+      <div>
+        <h2>Coeur d'Alene, Idaho</h2>
+        <div class="sub">Sept 13â17 (4 nights) &nbsp;Â·&nbsp; Fly GEG â ~1 hr drive</div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <div class="flight-row">
+        <div class="flight-pill"><strong>~$200â$250</strong> Avg RT/person from MCI</div>
+        <div class="flight-pill"><strong>GEG</strong> Spokane airport</div>
+        <div class="flight-pill"><strong>~1 hr</strong> Drive to CDA</div>
+        <div class="flight-pill"><strong>No nonstop</strong> 1â2 stops, ~5â6 hrs total</div>
+        <div class="flight-pill"><strong>Southwest Â· Delta Â· Alaska Â· United</strong></div>
+      </div>
+      <div class="property-grid">
+        <div class="prop-card" style="border:2px solid #fca5a5;">
+          <div class="prop-card-header" style="background:linear-gradient(135deg,#7f1d1d,#b91c1c);">
+            <div class="badge" style="background:#fca5a5;color:#7f1d1d;margin-bottom:6px">â Exceeds Max Guests</div>
+            <h3>Wanderlust Pines â Coeur d'Alene</h3>
+            <a href="https://www.vrbo.com/2791669" target="_blank" style="color:#fca5a5">vrbo.com/2791669 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 4.5 Bathrooms</span>
+              <span class="spec-item">ð¥ Lists as Sleeps 16</span>
+              <span class="spec-item">ð 4,352 sq ft</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Coeur d'Alene, ID Â· 15-min walk to Lake CDA &amp; Downtown<br>
+              <strong style="color:#1e293b">Rating:</strong> 10/10 (33 reviews) Â· Game room, arcade, 3 living rooms
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 5 King Beds</span>
+              <span class="amenity-tag">ð® Game Room + Arcade</span>
+              <span class="amenity-tag">BBQ Grill + Fire Pit</span>
+              <span class="amenity-tag">Full Kitchen</span>
+              <span class="amenity-tag">2 Washer/Dryers</span>
+            </div>
+            <div class="verify-box" style="background:#fff1f2;border-color:#fca5a5;color:#7f1d1d">
+              <strong>â House rules max is 14 guests.</strong> Your group of 17 exceeds this by 3. Despite listing "Sleeps 16," the rental agreement explicitly caps occupancy at 14.<br>
+              <strong>This option is ruled out.</strong>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$5,103</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult â N/A (over capacity)</span>
+                <span class="cost-value" style="color:#9f1239">Ruled out</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       2. KELLOGG
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="destination">
+    <div class="dest-header">
+      <span class="emoji">â·ï¸</span>
+      <div>
+        <h2>Kellogg, Idaho</h2>
+        <div class="sub">Sept 13â17 (4 nights) &nbsp;Â·&nbsp; Fly GEG â ~1.5 hr drive Â· Near Silver Mountain Resort</div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <div class="flight-row">
+        <div class="flight-pill"><strong>~$200â$250</strong> Avg RT/person from MCI</div>
+        <div class="flight-pill"><strong>GEG</strong> Spokane airport (same as CDA)</div>
+        <div class="flight-pill"><strong>~1.5 hrs</strong> Drive to Kellogg</div>
+        <div class="flight-pill"><strong>No nonstop</strong> 1â2 stops, ~5â6 hrs total</div>
+        <div class="flight-pill"><strong>Southwest Â· Delta Â· Alaska Â· United</strong></div>
+      </div>
+      <div class="property-grid">
+        <div class="prop-card">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:6px">â Confirmed</div>
+            <h3>4 King Beds, Gondola View, HUGE Game Room</h3>
+            <a href="https://www.vrbo.com/3353271" target="_blank">vrbo.com/3353271 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 7 Bedrooms</span>
+              <span class="spec-item">ð¿ 3 Bathrooms</span>
+              <span class="spec-item">ð¥ Sleeps 20</span>
+              <span class="spec-item">ð 3,200 sq ft</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Kellogg, ID Â· Walk to gondola Â· Near Silver Mountain Resort<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 13â17 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 10/10 Exceptional (20 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+              <span class="amenity-tag">ð® Huge Game Room</span>
+              <span class="amenity-tag">Air Hockey Â· Shuffleboard Â· Wii</span>
+              <span class="amenity-tag">ð¥ Double-Sided Gas Fireplace</span>
+              <span class="amenity-tag">Covered Patio</span>
+              <span class="amenity-tag">Garage Parking</span>
+              <span class="amenity-tag">Free WiFi</span>
+              <span class="amenity-tag">Washer/Dryer</span>
+              <span class="amenity-tag">Wrap-Around Decks</span>
+              <span class="amenity-tag">Gondola + Mountain Views</span>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$225</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$2,704</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$525</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       3. OREGON
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="destination">
+    <div class="dest-header">
+      <span class="emoji">ð</span>
+      <div>
+        <h2>Oregon</h2>
+        <div class="sub">Sept 13â18 (4 nights, dates vary by listing) &nbsp;Â·&nbsp; Fly PDX â 30 min â 1 hr drive</div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <div class="flight-row">
+        <div class="flight-pill"><strong>~$200â$250</strong> Avg RT/person from MCI</div>
+        <div class="flight-pill"><strong>PDX</strong> Portland International</div>
+        <div class="flight-pill"><strong>30 min â 1 hr</strong> Drive to destinations</div>
+        <div class="flight-pill"><strong>â 4x/week nonstop</strong> Alaska + Southwest</div>
+        <div class="flight-pill"><strong>~4 hrs</strong> Nonstop flight time</div>
+      </div>
+      <div class="property-grid">
+        <!-- Option A -->
+        <div class="prop-card">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:6px">â Confirmed</div>
+            <h3>Luxury 7-BR Villa â Pool, Hot Tub &amp; Sauna</h3>
+            <a href="https://www.airbnb.com/rooms/1248266341977678859" target="_blank">airbnb.com/rooms/1248266341977678859 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 7 Bedrooms</span>
+              <span class="spec-item">ð¿ 5.5 Bathrooms</span>
+              <span class="spec-item">ð¥ Sleeps 20</span>
+              <span class="spec-item">ð 6,721 sq ft</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Gresham, OR Â· ~20 min from Portland Â· Near Mount Hood<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 13â17 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 4.95/5 â­ Guest Favorite (41 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+              <span class="amenity-tag">ð Seasonal Pool + Waterslide</span>
+              <span class="amenity-tag">â¨ï¸ Hot Tub (year-round)</span>
+              <span class="amenity-tag">ð§ Sauna</span>
+              <span class="amenity-tag">ðª Gym</span>
+              <span class="amenity-tag">ð± Pool Table + Arcade</span>
+              <span class="amenity-tag">2 Full Kitchens</span>
+              <span class="amenity-tag">2 Washer/Dryers</span>
+              <span class="amenity-tag">Free WiFi Â· A/C</span>
+              <span class="amenity-tag">â  Pool closed in Sept</span>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$225</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$4,552</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$731</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Option B -->
+        <div class="prop-card">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:6px">â Confirmed</div>
+            <h3>Chinook Lodge â Government Camp (Mt. Hood)</h3>
+            <a href="https://www.vrbo.com/9674196ha" target="_blank">vrbo.com/9674196ha â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 8 Bathrooms</span>
+              <span class="spec-item">ð¥ Sleeps 26</span>
+              <span class="spec-item">ð 6,500 sq ft</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Government Camp, OR Â· 5 mi from town Â· 20 min to Timberline Lodge<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 13â17 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 9.0/10 Wonderful (13 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+              <span class="amenity-tag">â¨ï¸ Private Hot Tub</span>
+              <span class="amenity-tag">ð¥ 2 Gas Fireplaces</span>
+              <span class="amenity-tag">Pet Friendly</span>
+              <span class="amenity-tag">Full Kitchen</span>
+              <span class="amenity-tag">Washer/Dryer</span>
+              <span class="amenity-tag">A/C</span>
+              <span class="amenity-tag">BBQ Grill</span>
+              <span class="amenity-tag">Outdoor Firepit</span>
+              <span class="amenity-tag">Soccer Field (seasonal)</span>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$225</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$5,179</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$800</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Option C -->
+        <div class="prop-card" style="border:2px solid #fca5a5;">
+          <div class="prop-card-header" style="background:linear-gradient(135deg,#7f1d1d,#b91c1c);">
+            <div class="badge" style="background:#fca5a5;color:#7f1d1d;margin-bottom:6px">â Not Available / Exceeds Max Guests</div>
+            <h3>Welches Mountain Lodge â Mt. Hood Village</h3>
+            <a href="https://www.airbnb.com/rooms/1450761393875621704" target="_blank" style="color:#fca5a5">airbnb.com/rooms/1450761393875621704 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 7 Bedrooms</span>
+              <span class="spec-item">ð¿ 8.5 Bathrooms</span>
+              <span class="spec-item">ð¥ Max 15 Guests</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Welches / Mt. Hood Village, OR<br>
+              <strong style="color:#1e293b">Rating:</strong> 4.96/5 â­ (25 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+            </div>
+            <div class="verify-box" style="background:#fff1f2;border-color:#fca5a5;color:#7f1d1d">
+              <strong>â Sept 13â17 not available</strong> â dates are blocked on the calendar.<br>
+              <strong>â Max 15 guests</strong> â your group of 17 exceeds this listing's capacity.<br>
+              <strong>This option is ruled out.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       4. FLAGSTAFF / SEDONA
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="destination">
+    <div class="dest-header" style="background: linear-gradient(135deg, #92400e, #b45309);">
+      <span class="emoji">ðï¸</span>
+      <div>
+        <h2>Flagstaff / Sedona, Arizona &nbsp;ð Best Flights</h2>
+        <div class="sub">Sept 13â18 (4 nights, dates vary) &nbsp;Â·&nbsp; Fly PHX â 2â2.5 hr drive Â· 6+ nonstop flights/day!</div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <div class="flight-row" style="background:#fefce8;border-radius:8px;padding:12px;margin-bottom:16px;">
+        <div class="flight-pill" style="background:#fef9c3;border-color:#fbbf24"><strong style="color:#92400e">â 6+ NONSTOP/DAY</strong> Best flight access of all 6 destinations</div>
+        <div class="flight-pill"><strong>~$200â$250</strong> Avg RT/person from MCI</div>
+        <div class="flight-pill"><strong>PHX</strong> Phoenix Sky Harbor</div>
+        <div class="flight-pill"><strong>~3 hrs</strong> Nonstop flight time</div>
+        <div class="flight-pill"><strong>American Â· Southwest Â· Frontier</strong></div>
+        <div class="flight-pill"><strong>2 hrs</strong> Drive to Flagstaff &nbsp;|&nbsp; <strong>2.5 hrs</strong> to Sedona</div>
+      </div>
+      <div class="property-grid">
+        <!-- Option A: Flagstaff -->
+        <div class="prop-card">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:6px">â Confirmed</div>
+            <h3>Ultimate Group Gathering â Flagstaff on National Forest</h3>
+            <a href="https://www.vrbo.com/769194" target="_blank">vrbo.com/769194 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 5 Bathrooms</span>
+              <span class="spec-item">ð¥ Sleeps 24</span>
+              <span class="spec-item">ð 5,000 sq ft</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Flagstaff, AZ Â· On Coconino National Forest Â· 1 mi from Bushmaster Park &amp; Flagstaff Mall<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 14â18 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 9.8/10 Loved by Guests (216 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+              <span class="amenity-tag">ð² National Forest Trails Out Back</span>
+              <span class="amenity-tag">Fully Stocked Kitchen</span>
+              <span class="amenity-tag">Washer/Dryer</span>
+              <span class="amenity-tag">Free WiFi Â· A/C</span>
+              <span class="amenity-tag">BBQ Grill Â· Balcony</span>
+              <span class="amenity-tag">Sunroom Entry</span>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$220</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$3,097</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$564</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option B: Sedona -->
+        <div class="prop-card" style="border:2px solid #fbbf24;">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:4px">â Confirmed</div>
+            <div class="badge badge-estimate" style="margin-bottom:6px">â  Sleeps 16 â Group of 17 Exceeds by 1</div>
+            <h3>Red Rock Extravaganza! â Sedona</h3>
+            <a href="https://www.vrbo.com/3245688" target="_blank">vrbo.com/3245688 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 4 Bathrooms</span>
+              <span class="spec-item">ð¥ Max 16 Guests</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Chapel neighborhood, Sedona Â· Red rock views from nearly every room Â· 2 min drive to Tlaquepaque Arts Village<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 13â17 (4 nights)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 5 King Beds</span>
+              <span class="amenity-tag">ð± Game Room</span>
+              <span class="amenity-tag">Pool Table Â· Arcade Â· Bar</span>
+              <span class="amenity-tag">â¨ï¸ Hot Tub</span>
+              <span class="amenity-tag">Red Rock Views</span>
+              <span class="amenity-tag">Near Oak Creek Canyon</span>
+              <span class="amenity-tag">BBQ Grill Â· Free Parking</span>
+            </div>
+            <div class="verify-box" style="background:#fefce8;border-color:#fbbf24;color:#92400e">
+              <strong>â  Max occupancy is 16.</strong> Your group of 17 exceeds by 1. Contact host to confirm before booking.
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$220</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$5,033</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$779</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option C: Flagstaff/Sedona 3019110 -->
+        <div class="prop-card">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:6px">â Confirmed</div>
+            <h3>The Ponderosa â Flagstaff</h3>
+            <a href="https://www.vrbo.com/3019110" target="_blank">vrbo.com/3019110 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 8 Bedrooms</span>
+              <span class="spec-item">ð¿ 8 Bathrooms</span>
+              <span class="spec-item">ð¥ Sleeps 26</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Flagstaff, AZ<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 14â18 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 10/10 (63 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 California King Beds</span>
+              <span class="amenity-tag">â¨ï¸ 2 Hot Tubs</span>
+              <span class="amenity-tag">ð± Game Room</span>
+              <span class="amenity-tag">Full Kitchen</span>
+              <span class="amenity-tag">Free WiFi</span>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$225</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$5,743</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$863</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       5. BLACK HILLS
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="destination">
+    <div class="dest-header">
+      <span class="emoji">ð¦</span>
+      <div>
+        <h2>Black Hills, South Dakota</h2>
+        <div class="sub">Sept 13â17 (4 nights) &nbsp;Â·&nbsp; Fly RAP â 30â60 min drive</div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <div class="flight-row">
+        <div class="flight-pill"><strong>~$280â$320</strong> Avg RT/person from MCI</div>
+        <div class="flight-pill"><strong>RAP</strong> Rapid City Regional</div>
+        <div class="flight-pill"><strong>30â60 min</strong> Drive to Black Hills properties</div>
+        <div class="flight-pill"><strong>No nonstop</strong> 1â2 stops, ~3â5 hrs total</div>
+        <div class="flight-pill"><strong>Delta Â· American Â· United</strong></div>
+      </div>
+      <div class="property-grid">
+        <div class="prop-card">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:6px">â Confirmed</div>
+            <h3>The Paragon â Lead, SD</h3>
+            <a href="https://www.vrbo.com/3893598" target="_blank">vrbo.com/3893598 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 8 Bathrooms</span>
+              <span class="spec-item">ð¥ Sleeps 20</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Lead, SD Â· Black Hills<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 13â17 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 10/10 (32 reviews)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 5 King Beds</span>
+              <span class="amenity-tag">ð Pool (Clubhouse)</span>
+              <span class="amenity-tag">â¨ï¸ Hot Tub</span>
+              <span class="amenity-tag">Full Kitchen</span>
+              <span class="amenity-tag">Free WiFi</span>
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$300</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$5,109</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$868</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       6. BIG SKY
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="destination">
+    <div class="dest-header">
+      <span class="emoji">ðï¸</span>
+      <div>
+        <h2>Big Sky, Montana</h2>
+        <div class="sub">Sept 13â18 (4 nights, dates vary) &nbsp;Â·&nbsp; Fly BZN â ~1 hr drive</div>
+      </div>
+    </div>
+    <div class="dest-body">
+      <div class="flight-row">
+        <div class="flight-pill"><strong>~$250â$300</strong> Avg RT/person from MCI</div>
+        <div class="flight-pill"><strong>BZN</strong> Bozeman Yellowstone International</div>
+        <div class="flight-pill"><strong>~1 hr</strong> Drive to Big Sky</div>
+        <div class="flight-pill"><strong>No nonstop</strong> 1â2 stops, ~4â5 hrs total</div>
+        <div class="flight-pill"><strong>Southwest Â· United Â· American Â· Delta</strong></div>
+      </div>
+      <div class="property-grid">
+        <!-- Option A -->
+        <div class="prop-card" style="border:2px solid #fbbf24;">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:4px">â Confirmed</div>
+            <div class="badge badge-estimate" style="margin-bottom:6px">â  Sleeps 16 â Group of 17 Exceeds by 1</div>
+            <h3>Ski-in/Ski-out Home at Big Sky Resort</h3>
+            <a href="https://www.vrbo.com/20213145ha" target="_blank">vrbo.com/20213145ha â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 6.5 Bathrooms</span>
+              <span class="spec-item">ð¥ Max 16 Guests</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Big Sky Resort, MT Â· True ski-in/ski-out<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 14â18 (4 nights) &nbsp;Â·&nbsp; <strong style="color:#1e293b">Rating:</strong> 10/10 (1 review)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+              <span class="amenity-tag">â·ï¸ Ski-in/Ski-out</span>
+              <span class="amenity-tag">Big Sky Resort Access</span>
+              <span class="amenity-tag">Free WiFi</span>
+            </div>
+            <div class="verify-box" style="background:#fefce8;border-color:#fbbf24;color:#92400e">
+              <strong>â  Max occupancy is 16.</strong> Your group of 17 exceeds this by 1 person. Contact the host directly to confirm whether an exception is possible before booking.
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$275</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$8,693</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$1,241</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Option B -->
+        <div class="prop-card" style="border:2px solid #fbbf24;">
+          <div class="prop-card-header">
+            <div class="badge badge-confirmed" style="margin-bottom:4px">â Confirmed</div>
+            <div class="badge badge-estimate" style="margin-bottom:6px">â  Sleeps 16 â Group of 17 Exceeds by 1 Â· Non-Refundable</div>
+            <h3>Moonlight Estate â Big Sky Resort</h3>
+            <a href="https://www.vrbo.com/1449117" target="_blank">vrbo.com/1449117 â</a>
+          </div>
+          <div class="prop-card-body">
+            <div class="spec-row">
+              <span class="spec-item">ð 6 Bedrooms</span>
+              <span class="spec-item">ð¿ 5 + 2 half BA</span>
+              <span class="spec-item">ð¥ Max 16 Guests</span>
+            </div>
+            <div style="margin-bottom:8px;font-size:0.78rem;color:#64748b">
+              <strong style="color:#1e293b">Location:</strong> Big Sky, MT Â· 1 min walk to Big Sky Resort Â· 5 min walk to Challenger Ski Lift<br>
+              <strong style="color:#1e293b">Dates:</strong> Sept 13â17 (4 nights)
+            </div>
+            <div class="amenity-list">
+              <span class="amenity-tag">ð 4 King Beds</span>
+              <span class="amenity-tag">â·ï¸ Ski-in/Ski-out Access</span>
+              <span class="amenity-tag">â¨ï¸ Hot Tub</span>
+              <span class="amenity-tag">Big Sky Resort (1 min walk)</span>
+              <span class="amenity-tag">Full Kitchen Â· Washer</span>
+              <span class="amenity-tag">BBQ Grill</span>
+            </div>
+            <div class="verify-box" style="background:#fefce8;border-color:#fbbf24;color:#92400e">
+              <strong>â  Max occupancy is 16.</strong> Your group of 17 exceeds by 1. Contact host before booking.<br>
+              <strong>â  Non-refundable booking.</strong> No refund if you cancel.
+            </div>
+            <div class="cost-box">
+              <div class="cost-row">
+                <span class="cost-label">Flight RT/person <span class="badge badge-estimate">~est</span></span>
+                <span class="cost-value">~$275</span>
+              </div>
+              <div class="cost-row">
+                <span class="cost-label">Property cost (4 nights) <span class="badge badge-confirmed">â</span></span>
+                <span class="cost-value">$8,540</span>
+              </div>
+              <div class="cost-row cost-total">
+                <span class="cost-label">Est. per adult (9 people)</span>
+                <span class="cost-value">~$1,224</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       DESTINATION QUICK COMPARE
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <h2 class="section-title">ð Destination Quick Compare</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Nonstop?</th>
+          <th>Avg Flight RT/Person</th>
+          <th>Drive from Airport</th>
+          <th>Properties Available</th>
+          <th>Confirmed Property Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Coeur d'Alene, ID</strong></td>
+          <td>â 1â2 stops</td>
+          <td>~$200â$250</td>
+          <td>~1 hr</td>
+          <td>1 (VRBO)</td>
+          <td>â <strong>Ruled out</strong> â house rules cap at 14 guests. Group of 17 = 3 over limit. (6BR/4.5BA Â· 5 Kings Â· $5,103 Â· 10/10)</td>
+        </tr>
+        <tr>
+          <td><strong>Kellogg, ID</strong></td>
+          <td>â 1â2 stops</td>
+          <td>$200â$250</td>
+          <td>~1.5 hrs</td>
+          <td>1 (VRBO)</td>
+          <td>â 7 BR Â· 3 BA Â· Sleeps 20 Â· 4 Kings Â· $2,704 (4 nts) Â· ~$525/adult Â· 10/10 (20 reviews)</td>
+        </tr>
+        <tr>
+          <td><strong>Oregon</strong></td>
+          <td>â 4x/week nonstop</td>
+          <td>$200â$250</td>
+          <td>30 min â 1 hr</td>
+          <td>2 confirmed Â· 1 ruled out</td>
+          <td>â Gresham Villa: 7BR/5.5BA Â· Sleeps 20 Â· 4 Kings Â· $4,552 Â· ~$731/adult<br>â Chinook Lodge: 6BR/8BA Â· Sleeps 26 Â· 4 Kings Â· $5,179 Â· ~$800/adult<br>â Welches Lodge: Not available Sept 13â17 + max 15 guests</td>
+        </tr>
+        <tr style="background:#fefce8">
+          <td><strong>ð Flagstaff / Sedona, AZ</strong></td>
+          <td>â 6+ daily nonstop</td>
+          <td>~$200â$250</td>
+          <td>2â2.5 hrs</td>
+          <td>3 (VRBO)</td>
+          <td>â <strong>Ultimate Group:</strong> 6BR/5BA Â· Sleeps 24 Â· 4 Kings Â· $3,097 Â· ~$564/adult Â· 9.8/10 (216 reviews)<br>â <strong>Ponderosa:</strong> 8BR/8BA Â· Sleeps 26 Â· 4 Cal Kings Â· $5,743 Â· ~$863/adult<br>â  <strong>Red Rock Sedona:</strong> 6BR/4BA Â· Max 16 Â· 5 Kings Â· $5,033 Â· ~$779/adult Â· group exceeds by 1</td>
+        </tr>
+        <tr>
+          <td><strong>Black Hills, SD</strong></td>
+          <td>â 1â2 stops</td>
+          <td>~$280â$320</td>
+          <td>30â60 min</td>
+          <td>1 (VRBO)</td>
+          <td>â The Paragon: 6BR/8BA Â· Sleeps 20 Â· 5 Kings Â· $5,109 Â· ~$868/adult Â· 10/10 (32 reviews)</td>
+        </tr>
+        <tr>
+          <td><strong>Big Sky, MT</strong></td>
+          <td>â 1â2 stops</td>
+          <td>$250â$300</td>
+          <td>~1 hr</td>
+          <td>2 (VRBO)</td>
+          <td>â  <strong>Ski-in/Ski-out (VRBO 20213145ha):</strong> 6BR/6.5BA Â· Max 16 Â· 4 Kings Â· $8,693 Â· ~$1,241/adult Â· group exceeds by 1<br>â  <strong>Moonlight Estate (VRBO 1449117):</strong> 6BR/5+2half BA Â· Max 16 Â· 4 Kings Â· $8,540 Â· ~$1,224/adult Â· group exceeds by 1 Â· <strong>Non-refundable</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ââââââââââââââââââââââââââââââââââââââââââ
+       NOTES
+  ââââââââââââââââââââââââââââââââââââââââââââ -->
+  <div class="notes-section">
+    <h3>ð Notes &amp; Data Quality</h3>
+    <ul>
+      <li><strong>All 11 properties fully confirmed.</strong> Pricing, bed types, and max occupancy verified via live listing data for every property.</li>
+      <li><strong>Ruled out (3 properties):</strong> (1) <em>Welches Mountain Lodge</em> â dates unavailable + max 15 guests. (2) <em>Wanderlust Pines CDA</em> â house rules hard cap of 14 guests, group of 17 is 3 over. (3) <em>Red Rock Extravaganza Sedona</em> â max 16, group of 17 is 1 over (contact host to confirm if exception possible).</li>
+      <li><strong>Max occupancy warnings (4 properties):</strong> Red Rock Sedona (max 16), Big Sky ski-in/ski-out VRBO 20213145ha (max 16), and Big Sky Moonlight Estate VRBO 1449117 (max 16) all cap at 16 â your group is 17. Contact host directly before booking any of these. The Moonlight Estate is also <strong>non-refundable</strong>.</li>
+      <li><strong>Flight prices</strong> are estimates based on current route pricing. September 2026 fares aren't finalized yet â re-check 6â9 months out. Ranges reflect current low/high on each route.</li>
+      <li><strong>Per-adult cost formula:</strong> RT flight/person + (total 4-night property cost Ã· 9 adults). Kids' costs not included.</li>
+      <li><strong>Flagstaff/Sedona flight advantage:</strong> Phoenix is by far the best-connected airport â 6+ nonstops/day from MCI on American, Southwest, and Frontier. Cheapest and most flexible flight option across all 6 destinations.</li>
+      <li><strong>Oregon flight advantage:</strong> PDX has 4 nonstop flights/week from MCI (Alaska + Southwest, ~4 hrs). Shortest airport-to-destination drive of any destination on the list.</li>
+      <li><strong>Black Hills flight note:</strong> No nonstop from MCI. September is actually the cheapest month on MCIâRAP, but round-trip is still ~$280â$320 â higher than PHX or PDX.</li>
+      <li><strong>Group size:</strong> 9 adults + 8 kids = 17 total. All confirmed properties sleeps â¥ 20 except Big Sky ski-in/ski-out (max 16) and The Paragon (sleeps 20, fits exactly).</li>
+    </ul>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
